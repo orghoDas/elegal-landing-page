@@ -7,7 +7,7 @@ export function Pricing() {
       <div className="wrap">
         <div className="section-head center reveal">
           <span className="eyebrow">Business model</span>
-          <h2>Freemium subscriptions, paid the way Bangladesh pays.</h2>
+          <h2>Freemium subscriptions, with local and global payments.</h2>
           <p className="lead">
             Lawyers start free with no time limit. They upgrade when their caseload or AI use grows, paying monthly by
             bKash or card.

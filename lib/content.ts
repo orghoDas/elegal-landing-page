@@ -30,7 +30,7 @@ export const problems = [
   },
   {
     title: "Generic AI makes up law",
-    body: "General chatbots invent sections and penalties, rarely know Bangladeshi statutes, and can't show where an answer came from.",
+    body: "General chatbots invent sections and penalties, miss local statutes, and can't show where an answer came from.",
   },
 ];
 
@@ -169,7 +169,7 @@ export const reasons = [
   },
   {
     title: "Grounded in statute",
-    body: "Answers are built from official Bangladeshi legal text, not from a model's memory of it.",
+    body: "Answers are built from official legislation, not from a model's memory of it.",
   },
   {
     title: "Workflow, not a chatbot",

@@ -1,4 +1,5 @@
-import { aiSteps, sources } from "@/lib/content";
+import { ResearchDemo } from "@/components/ResearchDemo";
+import { sources } from "@/lib/content";
 
 export function AiResearch() {
   return (
@@ -13,45 +14,7 @@ export function AiResearch() {
           </p>
         </div>
 
-        <div className="ai-grid">
-          <div className="steps reveal">
-            {aiSteps.map((step) => (
-              <div className="step" key={step.title}>
-                <div className="n" />
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="chat reveal" aria-label="Example AI legal research answer">
-            <div className="chat-head">
-              <b>Legal research</b>
-              <div className="langs">
-                <span className="on">EN</span>
-                <span className="bn">বাংলা</span>
-                <span>UK</span>
-              </div>
-            </div>
-            <div className="msg user">What is the punishment for theft in Bangladesh?</div>
-            <div className="progress">
-              <span>Scope</span>
-              <span>Research</span>
-              <span>Evidence checked</span>
-            </div>
-            <div className="msg bot">
-              Under section 379 of the Penal Code, theft is punishable with imprisonment of either description for a
-              term which may extend to three years, or with fine, or with both.<sup>[1]</sup>
-              <div className="cite">
-                <b>[1] The Penal Code, 1860 (Act No. XLV of 1860), s. 379</b>
-                <br />
-                <code>bdlaws.minlaw.gov.bd</code>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ResearchDemo />
 
         <div className="sources">
           {sources.map((source) => (

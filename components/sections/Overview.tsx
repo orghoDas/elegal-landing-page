@@ -21,7 +21,7 @@ export function Problem() {
       <div className="wrap">
         <div className="section-head reveal">
           <span className="eyebrow">The problem</span>
-          <h2>Lawyers in Bangladesh still run their practice on paper.</h2>
+          <h2>Lawyers still run their practice on paper.</h2>
           <p className="lead">
             Hearing dates live in a diary, fees in a notebook, documents in a phone gallery. When they reach for AI,
             they get confident answers with no source to check.

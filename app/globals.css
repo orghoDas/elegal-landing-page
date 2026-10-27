@@ -237,6 +237,14 @@ p { margin: 0; }
 .step .n::before { content: counter(step); }
 .step h3 { color: var(--cream); font-size: 17px; }
 .step p { color: var(--muted-on-dark); font-size: 14.5px; margin-top: 6px; }
+/* While the demo runs, the step it is on lights up and later ones wait. */
+.step { transition: opacity .4s ease; }
+.step .n { transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
+.step h3 { transition: color .3s; }
+.step.upcoming { opacity: .4; }
+.step.active .n { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--brand-deep); animation: ring-pulse 1.4s ease-out infinite; }
+.step.active h3 { color: var(--gold-soft); }
+.step.done .n { background: rgba(233,207,147,.14); }
 
 .chat {
   background: #F6F8F7; border-radius: 28px; padding: 22px; color: var(--ink); position: sticky; top: 100px;
@@ -245,15 +253,28 @@ p { margin: 0; }
 .chat-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .chat-head b { font-weight: 600; color: var(--brand-deep); }
 .langs { display: flex; gap: 6px; }
-.langs span { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-soft); }
-.langs span.on { background: var(--brand); border-color: var(--brand); color: var(--cream); }
+.langs button {
+  font: inherit; font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+  color: var(--ink-soft); cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+.langs button.bn { font-family: var(--font-bangla), var(--font); }
+.langs button:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+.langs button.on { background: var(--brand); border-color: var(--brand); color: var(--cream); }
+.langs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .msg { margin-top: 16px; padding: 14px 16px; border-radius: 18px; font-size: 14px; max-width: 88%; }
 .msg.user { margin-left: auto; background: var(--brand); color: var(--cream); border-bottom-right-radius: 6px; }
 .msg.bot { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 6px; }
 .msg.bot sup { color: var(--brand); font-weight: 600; }
 .progress { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
-.progress span { font-size: 11px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--soft); color: var(--brand); font-weight: 500; }
-.progress span::before { content: "✓"; font-weight: 700; }
+.progress span {
+  font-size: 11px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+  background: rgba(6,95,70,.05); color: var(--muted); font-weight: 500; transition: background .3s, color .3s;
+}
+.progress span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; opacity: .6; }
+.progress span.active { background: var(--soft); color: var(--brand); }
+.progress span.active::before { width: 10px; height: 10px; border: 2px solid currentColor; border-right-color: transparent; opacity: 1; animation: spin .7s linear infinite; }
+.progress span.done { background: var(--soft); color: var(--brand); }
+.progress span.done::before { content: "✓"; width: auto; height: auto; border: 0; opacity: 1; font-weight: 700; animation: pop .4s ease-out both; }
 .cite {
   margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px dashed #C9D6CF; font-size: 12.5px; color: var(--ink-soft);
 }
@@ -263,6 +284,33 @@ p { margin: 0; }
 .source { border: 1px solid rgba(255,249,227,.14); border-radius: 16px; padding: 16px; }
 .source b { display: block; font-weight: 600; font-size: 14px; }
 .source span { font-size: 12.5px; color: var(--muted-on-dark); }
+/* Research demo (components/ResearchDemo.tsx) */
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes ring-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(233,207,147,.55); }
+  100% { box-shadow: 0 0 0 12px rgba(233,207,147,0); }
+}
+@keyframes bounce-dot { 0%, 80%, 100% { translate: 0 0; opacity: .4; } 40% { translate: 0 -4px; opacity: 1; } }
+@keyframes flash-cite { 0%, 100% { background: #fff; } 30% { background: var(--soft); border-color: var(--brand); } }
+.chat-body { min-height: 330px; }
+.chat-body .msg.user { animation: pop .45s ease-out both; transform-origin: 100% 100%; }
+.chat-body .progress { animation: rise .35s ease-out both; }
+.msg.thinking { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12.5px; animation: rise .35s ease-out both; }
+.msg.thinking i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: bounce-dot 1s ease-in-out infinite; }
+.msg.thinking i:nth-child(2) { animation-delay: .15s; }
+.msg.thinking i:nth-child(3) { animation-delay: .3s; }
+.msg.thinking span { margin-left: 8px; animation: rise .3s ease-out both; }
+.chat-body .msg.answer { animation: pop .55s ease-out both; transform-origin: 0% 100%; }
+.chat-body .msg.answer sup { display: inline-block; animation: pop .4s .5s ease-out both; }
+.chat-body .msg.answer .cite { animation: rise .45s .35s ease-out both, flash-cite 1.2s .9s ease-in-out; }
+.cite { transition: background .2s, border-color .2s; }
+.msg.bot sup { cursor: default; }
+.msg.bot:has(sup:hover) .cite, .cite:hover { background: var(--soft); border-color: var(--brand); border-style: solid; }
+.chat-hint { margin-top: 14px; font-size: 11.5px; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .step, .step *, .chat-body *, .progress span::before { animation: none !important; }
+}
+
 .ai-note { margin-top: 28px; font-size: 13px; color: var(--muted-on-dark); max-width: 760px; }
 
 /* Pricing */

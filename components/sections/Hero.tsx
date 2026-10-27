@@ -187,7 +187,7 @@ export function Hero() {
       <div className="wrap">
         <div className="reveal">
           <span className="pill">
-            <b>Mobile app</b> Built for lawyers in Bangladesh
+            <b>Mobile app</b> Built for lawyers
           </span>
           <h1>
             The legal practice, <em>in one pocket.</em>

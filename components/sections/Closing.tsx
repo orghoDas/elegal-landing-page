@@ -27,7 +27,7 @@ export function Contact() {
     <section id="contact" style={{ paddingTop: 24 }}>
       <div className="wrap">
         <div className="cta-block reveal">
-          <h2>Help us bring every courtroom in Bangladesh online.</h2>
+          <h2>Help us bring every courtroom in Bangladesh, UK, Ireland &amp; Australia online.</h2>
           <p>
             We&apos;re raising to grow adoption across the bar, deepen the legal library and expand to new
             jurisdictions. We&apos;d love to show you the product.
@@ -54,7 +54,7 @@ export function Footer() {
           <Logo />
           E-Legal
         </a>
-        <span>© 2026 Void Studio. AI answers support legal work and are not legal advice.</span>
+        <span>© 2026 E-Legal</span>
       </div>
     </footer>
   );

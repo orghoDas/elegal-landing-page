@@ -17,9 +17,9 @@ const hindSiliguri = Hind_Siliguri({
 });
 
 export const metadata: Metadata = {
-  title: "E-Legal — The practice platform for Bangladesh's lawyers",
+  title: "E-Legal — The practice platform for lawyers",
   description:
-    "E-Legal brings case management, hearing schedules, client fees and source-checked AI legal research into one bilingual app for lawyers in Bangladesh.",
+    "E-Legal brings case management, hearing schedules, client fees and source-checked AI legal research into one bilingual app for lawyers.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
