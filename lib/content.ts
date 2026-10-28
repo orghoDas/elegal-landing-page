@@ -2,7 +2,7 @@ import type { IconName } from "@/components/Icon";
 
 // TODO: replace with the real contact address before sharing.
 export const CONTACT_EMAIL = "CONTACT_EMAIL";
-export const contactHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("E-Legal investor enquiry")}`;
+export const contactHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("E-Legal enquiry")}`;
 
 export const navLinks = [
   { href: "#product", label: "Product" },
@@ -34,66 +34,38 @@ export const problems = [
   },
 ];
 
-export type Feature = { icon: IconName; title: string; body: string; points: string[]; wide?: boolean };
+export type Feature = { icon: IconName; title: string; body: string };
 
 export const features: Feature[] = [
   {
     icon: "briefcase",
     title: "Case management",
-    body: "Every matter with its court, stage, parties and full hearing history.",
-    points: [
-      "Today's, Active and All views",
-      "Search and filter by court, stage, status or hearing date",
-      "Bulk import from CSV to move an existing practice in",
-    ],
+    body: "Every case with its court, stage, hearings and documents in one place.",
   },
   {
     icon: "calendar",
     title: "Hearing calendar",
-    body: "A calendar of every upcoming date, with each hearing's notes kept on the case.",
-    points: ["Day view of the cause list", "Hearing notes build the case timeline", "Activity feed of every change"],
-  },
-  {
-    icon: "upload",
-    title: "Evidence & documents",
-    body: "Photos, scans, PDFs and Word files attached to the right case and hearing.",
-    points: ["Upload from camera, gallery or files", "Stored in the cloud, available on any device", "Limits are set by plan"],
+    body: "Every upcoming date at a glance, with notes from each hearing.",
   },
   {
     icon: "spark",
     title: "AI case briefs",
-    body: "One tap turns a case's details and up to 100 hearing notes into a structured brief, in English or Bangla. It suits a quick refresh before court, a handover to a junior, or a client update.",
-    points: [
-      "Saved to the case, so reopening it costs nothing",
-      "Marked out of date when the case changes",
-      "Client contact details and attachments are never sent to the AI",
-      "Requests opt out of AI-provider data collection",
-    ],
-    wide: true,
+    body: "Turn a case's hearing history into a clear brief, in English or Bangla.",
   },
   {
     icon: "chat",
     title: "AI legal research",
-    body: "Ask about Bangladeshi or UK law in plain language and get an answer that cites the statute, section by section.",
-    points: ["Understands Bangla, English and Banglish", "Asks a follow-up when key facts are missing"],
+    body: "Ask a legal question and get an answer that cites the statute.",
   },
   {
     icon: "wallet",
-    title: "Client fee ledger",
-    body: "Agree a fee per case, log each instalment and see what's outstanding at a glance.",
-    points: ["Due dates with a 9 am reminder", "Running balance per client"],
+    title: "Client fees",
+    body: "Track each client's fee, instalments and what's still due.",
   },
   {
     icon: "list",
     title: "Tasks & reminders",
-    body: "To-dos linked to a case, with reminders on the phone even when the app is closed.",
-    points: ["Filing deadlines, client calls, drafting", "Shortcut from any case"],
-  },
-  {
-    icon: "lock",
-    title: "Fast, secure sign-in",
-    body: "Lawyers sign in once and come back with a fingerprint, face or passkey.",
-    points: ["Passkeys and biometrics", "Email codes that expire, with attempt limits"],
+    body: "To-dos linked to your cases, with reminders on your phone.",
   },
 ];
 
@@ -121,13 +93,22 @@ export const aiSteps = [
 ];
 
 export const sources = [
-  { name: "Bangladesh Laws", detail: "Ministry of Law's official statute database, searched first" },
-  { name: "Supreme Court of Bangladesh", detail: "Official court publications" },
-  { name: "Bangladesh Gazette", detail: "Approved government sources" },
-  { name: "legislation.gov.uk", detail: "UK primary legislation, section by section" },
+  { name: "Official statute databases", detail: "Government law portals, always searched first" },
+  { name: "Supreme Court publications", detail: "Official court sources" },
+  { name: "Government gazettes", detail: "Approved government notices and Acts" },
+  { name: "Labelled commentary", detail: "Secondary sources, used only after official ones and marked as such" },
 ];
 
-export type Plan = { name: string; price: string; period: string; features: string[]; featured?: boolean };
+// `premium` is the plan we lead with; `featured` is the secondary highlight.
+export type Plan = {
+  name: string;
+  price: string;
+  period: string;
+  features: string[];
+  highlight?: "featured" | "premium";
+  badge?: string;
+  icon?: IconName;
+};
 
 // Plan set 2 from e-lgal-hono migration 0036; prices are still placeholders there.
 export const plans: Plan[] = [
@@ -137,13 +118,16 @@ export const plans: Plan[] = [
     price: "৳500",
     period: "/ 30 days",
     features: ["100 cases", "1,000 files", "20 AI case briefs a day", "Unlimited AI legal questions"],
-    featured: true,
+    highlight: "featured",
   },
   {
     name: "Pro",
     price: "৳1,800",
     period: "/ 30 days",
     features: ["250 cases", "Unlimited files", "50 AI case briefs a day", "Unlimited AI legal questions"],
+    highlight: "premium",
+    badge: "Recommended",
+    icon: "crown",
   },
 ];
 

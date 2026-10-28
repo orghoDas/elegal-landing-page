@@ -5,7 +5,7 @@ export function WhyUs() {
   return (
     <section id="why">
       <div className="wrap">
-        <div className="section-head reveal">
+        <div className="section-head center reveal">
           <span className="eyebrow">Why E-Legal wins</span>
           <h2>Local depth that global tools don&apos;t have.</h2>
         </div>
@@ -27,14 +27,14 @@ export function Contact() {
     <section id="contact" style={{ paddingTop: 24 }}>
       <div className="wrap">
         <div className="cta-block reveal">
-          <h2>Help us bring every courtroom in Bangladesh, UK, Ireland &amp; Australia online.</h2>
+          <h2>Help us bring every courtroom online.</h2>
           <p>
             We&apos;re raising to grow adoption across the bar, deepen the legal library and expand to new
             jurisdictions. We&apos;d love to show you the product.
           </p>
           <div className="btns">
             <a className="btn btn-cream" href={contactHref}>
-              Request the investor deck <Icon name="arrow" size={18} />
+              Contact us <Icon name="arrow" size={18} />
             </a>
             <a className="btn btn-ghost" href="#product">
               Revisit the product

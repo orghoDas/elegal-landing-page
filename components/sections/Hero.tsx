@@ -199,7 +199,7 @@ export function Hero() {
           </p>
           <div className="cta">
             <a className="btn btn-primary" href={contactHref}>
-              Request the investor deck <Icon name="arrow" size={18} />
+              Contact us <Icon name="arrow" size={18} />
             </a>
             <a className="btn btn-ghost" href="#product">
               See the product

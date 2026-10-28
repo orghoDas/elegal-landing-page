@@ -19,7 +19,7 @@ export function Problem() {
   return (
     <section id="problem">
       <div className="wrap">
-        <div className="section-head reveal">
+        <div className="section-head center reveal">
           <span className="eyebrow">The problem</span>
           <h2>Lawyers still run their practice on paper.</h2>
           <p className="lead">

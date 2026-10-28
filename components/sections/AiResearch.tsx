@@ -5,7 +5,7 @@ export function AiResearch() {
   return (
     <section id="ai">
       <div className="wrap">
-        <div className="section-head reveal">
+        <div className="section-head center reveal">
           <span className="eyebrow">Our edge</span>
           <h2>Legal AI that shows its work.</h2>
           <p className="lead">

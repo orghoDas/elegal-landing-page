@@ -16,9 +16,12 @@ export function Pricing() {
 
         <div className="pricing-grid">
           {plans.map((plan) => (
-            <div className={`plan reveal${plan.featured ? " featured" : ""}`} key={plan.name}>
-              {plan.featured && <span className="badge">Recommended</span>}
-              <h3>{plan.name}</h3>
+            <div className={`plan reveal${plan.highlight ? ` ${plan.highlight}` : ""}`} key={plan.name}>
+              {plan.badge && <span className="badge">{plan.badge}</span>}
+              <h3>
+                {plan.icon && <Icon name={plan.icon} />}
+                {plan.name}
+              </h3>
               <div className="price">
                 {plan.price} <small>{plan.period}</small>
               </div>

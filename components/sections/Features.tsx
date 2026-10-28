@@ -1,47 +1,26 @@
 import { Icon } from "@/components/Icon";
-import { features, type Feature } from "@/lib/content";
-
-function FeatureCard({ feature }: { feature: Feature }) {
-  const intro = (
-    <>
-      <div className="ic">
-        <Icon name={feature.icon} />
-      </div>
-      <h3>{feature.title}</h3>
-      <p>{feature.body}</p>
-    </>
-  );
-  const points = (
-    <ul>
-      {feature.points.map((point) => (
-        <li key={point}>{point}</li>
-      ))}
-    </ul>
-  );
-
-  return (
-    <article className={`feature reveal${feature.wide ? " wide" : ""}`}>
-      {feature.wide ? <div>{intro}</div> : intro}
-      {points}
-    </article>
-  );
-}
+import { features } from "@/lib/content";
 
 export function Features() {
   return (
     <section id="product">
       <div className="wrap">
-        <div className="section-head reveal">
+        <div className="section-head center reveal">
           <span className="eyebrow">The product</span>
-          <h2>Everything a practising lawyer needs, built around the case.</h2>
-          <p className="lead">
-            Every case in E-Legal holds its hearings, documents, client, fees, tasks and an AI brief, so the whole
-            practice is organised by the case.
-          </p>
+          <h2>Everything a lawyer needs, in one app.</h2>
+          <p className="lead">Cases, hearings, clients, fees, tasks and AI, organised around each case.</p>
         </div>
         <div className="feature-grid">
           {features.map((feature) => (
-            <FeatureCard key={feature.title} feature={feature} />
+            <article className="feature reveal" key={feature.title}>
+              <div className="ic">
+                <Icon name={feature.icon} />
+              </div>
+              <div>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>

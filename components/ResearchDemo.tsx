@@ -8,7 +8,7 @@ type Lang = "en" | "bn" | "uk";
 const demos: Record<Lang, { label: string; question: string; answer: string; cite: string; host: string; act: string }> = {
   en: {
     label: "EN",
-    question: "What is the punishment for theft in Bangladesh?",
+    question: "What is the punishment for theft?",
     answer:
       "Under section 379 of the Penal Code, theft is punishable with imprisonment of either description for a term which may extend to three years, or with fine, or with both.",
     cite: "The Penal Code, 1860 (Act No. XLV of 1860), s. 379",
@@ -17,7 +17,7 @@ const demos: Record<Lang, { label: string; question: string; answer: string; cit
   },
   bn: {
     label: "বাংলা",
-    question: "বাংলাদেশে চুরির শাস্তি কী?",
+    question: "চুরির শাস্তি কী?",
     answer:
       "দণ্ডবিধির ৩৭৯ ধারা অনুযায়ী, চুরির শাস্তি যেকোনো বর্ণনার কারাদণ্ড, যার মেয়াদ তিন বছর পর্যন্ত হতে পারে, অথবা অর্থদণ্ড, অথবা উভয় দণ্ড।",
     cite: "দণ্ডবিধি, ১৮৬০ (১৮৬০ সনের ৪৫ নং আইন), ধারা ৩৭৯",
@@ -26,7 +26,7 @@ const demos: Record<Lang, { label: string; question: string; answer: string; cit
   },
   uk: {
     label: "UK",
-    question: "What is the maximum sentence for theft in England and Wales?",
+    question: "What is the maximum sentence for theft?",
     answer:
       "Under section 7 of the Theft Act 1968, a person guilty of theft is liable on conviction on indictment to imprisonment for a term not exceeding seven years.",
     cite: "Theft Act 1968, s. 7",
@@ -71,6 +71,7 @@ export function ResearchDemo() {
   const rootRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useRef(false);
 
+  // Watches the chat card itself (on phones it sits apart from the step list).
   // Replays each time the demo comes back into view: it starts once a third of
   // it is on screen and resets only after it has left the screen entirely, so
   // small scrolls don't restart it.
@@ -111,7 +112,7 @@ export function ResearchDemo() {
   const bn = lang === "bn" ? " bn" : "";
 
   return (
-    <div className="ai-grid" ref={rootRef}>
+    <div className="ai-grid">
       {/* Keep this className static: ScrollReveal adds `in` to `.reveal` elements imperatively. */}
       <div className="steps reveal">
         {aiSteps.map((step, i) => {
@@ -129,7 +130,7 @@ export function ResearchDemo() {
         })}
       </div>
 
-      <div className="chat reveal" aria-label="Example AI legal research answer">
+      <div className="chat reveal" ref={rootRef} aria-label="Example AI legal research answer">
         <div className="chat-head">
           <b>Legal research</b>
           <div className="langs" role="group" aria-label="Language and jurisdiction">
