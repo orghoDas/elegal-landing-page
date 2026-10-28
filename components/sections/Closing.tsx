@@ -1,5 +1,6 @@
 import { Icon, Logo } from "@/components/Icon";
-import { contactHref, reasons } from "@/lib/content";
+import { CONTACT_EMAIL, navLinks, reasons } from "@/lib/content";
+import { ContactButton } from "@/components/ContactButton";
 
 export function WhyUs() {
   return (
@@ -27,15 +28,14 @@ export function Contact() {
     <section id="contact" style={{ paddingTop: 24 }}>
       <div className="wrap">
         <div className="cta-block reveal">
+          <div className="cta-art" aria-hidden="true" />
           <h2>Help us bring every courtroom online.</h2>
           <p>
             We&apos;re raising to grow adoption across the bar, deepen the legal library and expand to new
             jurisdictions. We&apos;d love to show you the product.
           </p>
           <div className="btns">
-            <a className="btn btn-cream" href={contactHref}>
-              Contact us <Icon name="arrow" size={18} />
-            </a>
+            <ContactButton className="btn btn-cream" />
             <a className="btn btn-ghost" href="#product">
               Revisit the product
             </a>
@@ -48,13 +48,34 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer>
+    <footer className="footer">
       <div className="wrap">
-        <a className="brand" href="#top">
-          <Logo />
-          E-Legal
-        </a>
-        <span>© 2026 E-Legal</span>
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a className="brand" href="#top">
+              <Logo />
+              E-Legal
+            </a>
+            <p>The practice platform for lawyers: cases, hearings, clients, fees and source-checked AI research in one app.</p>
+          </div>
+          <nav className="footer-col" aria-label="Footer">
+            <h4>Explore</h4>
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <div className="footer-col">
+            <h4>Contact</h4>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <ContactButton className="footer-link" />
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 E-Legal</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );

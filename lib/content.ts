@@ -1,8 +1,15 @@
 import type { IconName } from "@/components/Icon";
 
-// TODO: replace with the real contact address before sharing.
-export const CONTACT_EMAIL = "CONTACT_EMAIL";
-export const contactHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("E-Legal enquiry")}`;
+export const CONTACT_EMAIL = "contact@voidstudio.tech";
+const CONTACT_SUBJECT = encodeURIComponent("E-Legal enquiry");
+
+// A mailto link alone does nothing when no default mail app is set, so the
+// contact menu also offers webmail compose links.
+export const contactOptions = [
+  { label: "Gmail", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}&su=${CONTACT_SUBJECT}`, external: true },
+  { label: "Outlook", href: `https://outlook.live.com/mail/0/deeplink/compose?to=${CONTACT_EMAIL}&subject=${CONTACT_SUBJECT}`, external: true },
+  { label: "Mail app", href: `mailto:${CONTACT_EMAIL}?subject=${CONTACT_SUBJECT}`, external: false },
+];
 
 export const navLinks = [
   { href: "#product", label: "Product" },

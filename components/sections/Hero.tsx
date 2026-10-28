@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Icon, Logo } from "@/components/Icon";
 import { Typewriter } from "@/components/Typewriter";
-import { contactHref } from "@/lib/content";
+import { ContactButton } from "@/components/ContactButton";
 
 // Sample data for the phone mockup (fictional). Stage colours match
 // getCaseStageColor in e-legal/app/(home)/home/index.tsx.
@@ -198,9 +198,7 @@ export function Hero() {
             the actual law.
           </p>
           <div className="cta">
-            <a className="btn btn-primary" href={contactHref}>
-              Contact us <Icon name="arrow" size={18} />
-            </a>
+            <ContactButton className="btn btn-primary" />
             <a className="btn btn-ghost" href="#product">
               See the product
             </a>

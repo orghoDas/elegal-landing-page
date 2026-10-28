@@ -13,6 +13,6 @@ npm run typecheck
 `next.config.ts` uses `output: "export"`, so `out/` can be hosted anywhere
 (Vercel, Netlify, Cloudflare Pages, S3).
 
-- Copy lives in `lib/content.ts`. Set `CONTACT_EMAIL` there before sharing.
+- Copy lives in `lib/content.ts`, including `CONTACT_EMAIL` (contact@voidstudio.tech), which the Contact us buttons open.
 - Sections are in `components/sections/`, styles in `app/globals.css`.
 - Plan prices mirror plan set 2 in `e-lgal-hono`, where they are still placeholders.
