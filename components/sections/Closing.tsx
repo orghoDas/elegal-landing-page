@@ -73,7 +73,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 E-Legal</span>
+          <span>© 2026 E-Legal. All rights reserved.</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
