@@ -45,7 +45,7 @@ export function Contact() {
           <div className="btns">
             <ContactButton className="btn btn-cream" label="Let's Talk" />
             <a className="btn btn-ghost" href="https://tally.so/r/jebgy6" target="_blank" rel="noopener noreferrer">
-              Explore E-Legal
+              Early Access Signup
             </a>
           </div>
         </div>
