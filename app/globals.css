@@ -362,6 +362,7 @@ p { margin: 0; }
 .rev { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
 .rev div { padding: 22px; border-radius: 18px; background: var(--soft); text-align: center; }
 .rev b { display: block; color: var(--brand-deep); font-weight: 600; }
+.rev em { display: block; margin-top: 4px; font-style: normal; font-size: 14px; font-weight: 500; color: var(--brand); }
 .rev span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); text-wrap: balance; }
 
 /* Why */

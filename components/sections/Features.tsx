@@ -7,8 +7,11 @@ export function Features() {
       <div className="wrap">
         <div className="section-head center reveal">
           <span className="eyebrow">The product</span>
-          <h2>Everything a lawyer needs, in one app.</h2>
-          <p className="lead">Cases, hearings, clients, fees, tasks and AI, organised around each case.</p>
+          <h2>Manage your cases, clients, and daily legal work in one place.</h2>
+          <p className="lead">
+            From tracking hearings and managing client payments to organising case files and researching the law, E-Legal
+            helps you handle your daily work without switching between different tools.
+          </p>
         </div>
         <div className="feature-grid">
           {features.map((feature) => (

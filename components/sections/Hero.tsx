@@ -190,12 +190,12 @@ export function Hero() {
             <b>Mobile app</b> Built for lawyers
           </span>
           <h1>
-            The legal practice, <em>in one pocket.</em>
+            Manage your entire legal practice <em>from your phone.</em>
           </h1>
           <p className="lead">
-            E-Legal replaces the paper case diary, the scattered client ledgers and the guesswork of generic chatbots
-            with one bilingual app: case management, hearing schedules, client fees and AI legal research that cites
-            the actual law.
+            E-Legal brings together case diaries, client records, hearing schedules, fees, and AI legal research in one
+            bilingual app. Keep your cases organised, track payments, and research the law with AI-generated answers
+            backed by citations from actual legislation.
           </p>
           <div className="cta">
             <ContactButton className="btn btn-primary" />

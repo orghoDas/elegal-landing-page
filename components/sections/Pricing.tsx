@@ -41,6 +41,7 @@ export function Pricing() {
           {revenuePoints.map((point) => (
             <div className="reveal" key={point.title}>
               <b>{point.title}</b>
+              <em>{point.tagline}</em>
               <span>{point.body}</span>
             </div>
           ))}

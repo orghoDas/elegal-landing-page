@@ -21,10 +21,10 @@ export function Problem() {
       <div className="wrap">
         <div className="section-head center reveal">
           <span className="eyebrow">The problem</span>
-          <h2>Lawyers still run their practice on paper.</h2>
+          <h2>Legal work is complex enough. Managing it shouldn&apos;t be.</h2>
           <p className="lead">
-            Hearing dates live in a diary, fees in a notebook, documents in a phone gallery. When they reach for AI,
-            they get confident answers with no source to check.
+            From hearing schedules and client payments to case documents and legal research, important information is
+            often scattered across different tools and records.
           </p>
         </div>
         <div className="problem-grid">

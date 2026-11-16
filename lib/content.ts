@@ -29,15 +29,15 @@ export const facts = [
 export const problems = [
   {
     title: "Missed dates are costly",
-    body: "One adjourned hearing that goes unrecorded can derail a case. Hand-written diaries can't remind anyone, and they can't be searched.",
+    body: "Keeping track of hearings, deadlines, and case updates across multiple records can lead to missed information and unnecessary delays.",
   },
   {
     title: "Fees go untracked",
-    body: "Client payments are agreed in instalments across dozens of matters, and tracked from memory or a notebook. Money is left uncollected.",
+    body: "Managing client payments and instalments manually makes it harder to monitor outstanding balances and follow up on unpaid fees.",
   },
   {
-    title: "Generic AI makes up law",
-    body: "General chatbots invent sections and penalties, miss local statutes, and can't show where an answer came from.",
+    title: "AI doesn't always get the law right",
+    body: "General-purpose AI can produce inaccurate legal information, overlook relevant legislation, or provide citations that don't support its answers.",
   },
 ];
 
@@ -47,27 +47,27 @@ export const features: Feature[] = [
   {
     icon: "briefcase",
     title: "Case management",
-    body: "Every case with its court, stage, hearings and documents in one place.",
+    body: "Keep track of every case, including court details, hearing dates, progress, and important documents.",
   },
   {
     icon: "calendar",
     title: "Hearing calendar",
-    body: "Every upcoming date at a glance, with notes from each hearing.",
+    body: "Keep track of upcoming hearings, important dates, and notes from previous proceedings.",
   },
   {
     icon: "spark",
     title: "AI case briefs",
-    body: "Turn a case's hearing history into a clear brief, in English or Bangla.",
+    body: "Turn hearing histories into clear, organised case summaries in English or Bangla.",
   },
   {
     icon: "chat",
     title: "AI legal research",
-    body: "Ask a legal question and get an answer that cites the statute.",
+    body: "Ask legal questions and receive answers supported by citations from relevant legislation.",
   },
   {
     icon: "wallet",
     title: "Client fees",
-    body: "Track each client's fee, instalments and what's still due.",
+    body: "Track client payments, instalments, and outstanding balances in one place.",
   },
   {
     icon: "list",
@@ -83,15 +83,15 @@ export const aiSteps = [
   },
   {
     title: "Find the actual law",
-    body: "Resolves law names in any of three languages, then downloads the statute itself from official sources. Search snippets are never used as evidence.",
+    body: "Identifies laws in three languages, then downloads the statute itself from official sources. Search snippets are never used as evidence.",
   },
   {
     title: "Draft from exact quotes",
-    body: "Every paragraph must rest on word-for-word passages from the downloaded law. Invented sections, numbers or links are rejected.",
+    body: "Every paragraph is backed by exact passages from the downloaded law. Invented sections, numbers or links are rejected.",
   },
   {
     title: "Audit independently",
-    body: "A second AI checks relevance, safety and whether each claim really follows from its quote. If the audit fails, nothing is released.",
+    body: "A second AI checks relevance, safety and whether each claim really follows from its quote. Only answers that pass the checks are shown.",
   },
   {
     title: "Cite and release",
@@ -140,16 +140,19 @@ export const plans: Plan[] = [
 
 export const revenuePoints = [
   {
-    title: "Local and global payment",
-    body: "bKash mobile money alongside Stripe card checkout. Card payments activate the plan automatically.",
+    title: "Local and global payments",
+    tagline: "Easy payments, wherever you are.",
+    body: "Pay conveniently through bKash or Stripe, with automatic subscription activation for card payments.",
   },
   {
     title: "Fair upgrades",
-    body: "Moving up a plan credits unused paid days on the current plan, at a price the server calculates.",
+    tagline: "Upgrade without losing what you've paid for.",
+    body: "Switch to a higher plan anytime and receive credit for the unused days of your current subscription.",
   },
   {
-    title: "Limits that hold",
-    body: "Plan limits are enforced in the database itself, so they can't be exceeded, even under simultaneous requests.",
+    title: "Subscription limits",
+    tagline: "Clear plans. Reliable access.",
+    body: "Every subscription comes with defined usage limits, managed automatically for a consistent and reliable experience.",
   },
 ];
 

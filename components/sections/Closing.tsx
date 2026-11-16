@@ -8,7 +8,11 @@ export function WhyUs() {
       <div className="wrap">
         <div className="section-head center reveal">
           <span className="eyebrow">Why E-Legal wins</span>
-          <h2>Local depth that global tools don&apos;t have.</h2>
+          <h2>Built for local legal systems. Ready to go global.</h2>
+          <p className="lead">
+            E-Legal combines jurisdiction-specific legal knowledge with everyday practice management tools, bringing
+            legal research, cases, clients, and operations into one platform.
+          </p>
         </div>
         <div className="why-grid">
           {reasons.map((reason) => (
@@ -29,15 +33,19 @@ export function Contact() {
       <div className="wrap">
         <div className="cta-block reveal">
           <div className="cta-art" aria-hidden="true" />
-          <h2>Help us bring every courtroom online.</h2>
+          <h2>Great legal work deserves greater technology.</h2>
           <p>
-            We&apos;re raising to grow adoption across the bar, deepen the legal library and expand to new
-            jurisdictions. We&apos;d love to show you the product.
+            E-Legal brings case management, legal research, client services, billing, and daily operations into one
+            intelligent platform.
+          </p>
+          <p>
+            We&apos;re connecting with investors and strategic partners who want to help make better legal technology
+            accessible to more practices, across more jurisdictions.
           </p>
           <div className="btns">
-            <ContactButton className="btn btn-cream" />
-            <a className="btn btn-ghost" href="#product">
-              Revisit the product
+            <ContactButton className="btn btn-cream" label="Let's Talk" />
+            <a className="btn btn-ghost" href="https://tally.so/r/jebgy6" target="_blank" rel="noopener noreferrer">
+              Explore E-Legal
             </a>
           </div>
         </div>

@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, contactOptions } from "@/lib/content";
 
 // "Contact us" opens a small panel with the address, webmail compose links,
 // the default mail app and a copy button.
-export function ContactButton({ className }: { className: string }) {
+export function ContactButton({ className, label = "Contact us" }: { className: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -54,7 +54,7 @@ export function ContactButton({ className }: { className: string }) {
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        Contact us <Icon name="arrow" size={18} />
+        {label} <Icon name="arrow" size={18} />
       </button>
       {open && (
         <div className="contact-panel" id={panelId} role="dialog" aria-label="Contact E-Legal">
