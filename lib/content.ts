@@ -110,7 +110,7 @@ export const sources = [
 export type Plan = {
   name: string;
   price: string;
-  period: string;
+  period?: string;
   features: string[];
   highlight?: "featured" | "premium";
   badge?: string;
@@ -122,15 +122,13 @@ export const plans: Plan[] = [
   { name: "Free", price: "৳0", period: "· no expiry", features: ["10 cases", "50 files", "20 AI case briefs", "5 AI legal questions"] },
   {
     name: "Plus",
-    price: "৳500",
-    period: "/ 30 days",
+    price: "To be announced",
     features: ["100 cases", "1,000 files", "20 AI case briefs a day", "Unlimited AI legal questions"],
     highlight: "featured",
   },
   {
     name: "Pro",
-    price: "৳1,800",
-    period: "/ 30 days",
+    price: "To be announced",
     features: ["250 cases", "Unlimited files", "50 AI case briefs a day", "Unlimited AI legal questions"],
     highlight: "premium",
     badge: "Recommended",

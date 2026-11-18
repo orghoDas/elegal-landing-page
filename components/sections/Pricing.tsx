@@ -22,8 +22,8 @@ export function Pricing() {
                 {plan.icon && <Icon name={plan.icon} />}
                 {plan.name}
               </h3>
-              <div className="price">
-                {plan.price} <small>{plan.period}</small>
+              <div className={`price${plan.period ? "" : " tba"}`}>
+                {plan.price} {plan.period && <small>{plan.period}</small>}
               </div>
               <ul>
                 {plan.features.map((feature) => (
