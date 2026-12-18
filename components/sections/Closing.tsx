@@ -1,17 +1,18 @@
 import { Icon, Logo } from "@/components/Icon";
-import { CONTACT_EMAIL, navLinks, reasons } from "@/lib/content";
+import { EARLY_ACCESS_URL, navLinks, reasons } from "@/lib/content";
+import { legalPages } from "@/lib/legal";
 import { ContactButton } from "@/components/ContactButton";
+import { EmailLink } from "@/components/EmailLink";
 
 export function WhyUs() {
   return (
     <section id="why">
-      <div className="wrap">
-        <div className="section-head center reveal">
-          <span className="eyebrow">Why E-Legal wins</span>
-          <h2>Built for local legal systems. Ready to go global.</h2>
+      <div className="wrap why-layout">
+        <div className="why-head reveal">
+          <h2>Why firms choose eLegal.</h2>
           <p className="lead">
-            E-Legal combines jurisdiction-specific legal knowledge with everyday practice management tools, bringing
-            legal research, cases, clients, and operations into one platform.
+            UK legal knowledge and everyday practice management in one platform: legal research, matters, clients and
+            operations together.
           </p>
         </div>
         <div className="why-grid">
@@ -27,25 +28,23 @@ export function WhyUs() {
   );
 }
 
+// The page's last word is for firms: what stage eLegal is at, and the two ways in.
 export function Contact() {
   return (
     <section id="contact" style={{ paddingTop: 24 }}>
       <div className="wrap">
         <div className="cta-block reveal">
           <div className="cta-art" aria-hidden="true" />
-          <h2>Great legal work deserves greater technology.</h2>
+          <h2>See eLegal UK on your own matters.</h2>
           <p>
-            E-Legal brings case management, legal research, client services, billing, and daily operations into one
-            intelligent platform.
-          </p>
-          <p>
-            We&apos;re connecting with investors and strategic partners who want to help make better legal technology
-            accessible to more practices, across more jurisdictions.
+            eLegal is in early access, and we&apos;re onboarding a limited number of UK firms. Book a demo and we&apos;ll
+            walk you through matters, billing and Ask AI, set up around your practice areas.
           </p>
           <div className="btns">
-            <ContactButton className="btn btn-cream" label="Let's Talk" />
-            <a className="btn btn-ghost" href="https://tally.so/r/jebgy6" target="_blank" rel="noopener noreferrer">
-              Early Access Signup
+            <ContactButton className="btn btn-cream" />
+            <a className="btn btn-ghost" href={EARLY_ACCESS_URL} target="_blank" rel="noopener noreferrer">
+              Join early access <Icon name="arrowUpRight" size={18} />
+              <span className="sr-only"> (opens a form in a new tab)</span>
             </a>
           </div>
         </div>
@@ -60,11 +59,13 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <div className="footer-brand">
-            <a className="brand" href="#top">
+            <a className="brand" href="/">
               <Logo />
-              E-Legal
+              <span className="brand-name">
+                eLegal<small>UK</small>
+              </span>
             </a>
-            <p>The practice platform for lawyers: cases, hearings, clients, fees and source-checked AI research in one app.</p>
+            <p>The practice platform for UK law firms: matters, hearings, clients, billing and source-checked AI research in one workspace.</p>
           </div>
           <nav className="footer-col" aria-label="Footer">
             <h4>Explore</h4>
@@ -74,14 +75,22 @@ export function Footer() {
               </a>
             ))}
           </nav>
+          <nav className="footer-col" aria-label="Legal">
+            <h4>Legal</h4>
+            {legalPages.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <div className="footer-col">
             <h4>Contact</h4>
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <EmailLink />
             <ContactButton className="footer-link" />
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 E-Legal. All rights reserved.</span>
+          <span>© 2026 eLegal UK. All rights reserved.</span>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

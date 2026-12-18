@@ -2,13 +2,16 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { CONTACT_EMAIL, contactOptions } from "@/lib/content";
+import { CONTACT_EMAIL, CONTACT_LABEL, contactOptions } from "@/lib/content";
 
-// "Contact us" opens a small panel with the address, webmail compose links,
-// the default mail app and a copy button.
-export function ContactButton({ className, label = "Contact us" }: { className: string; label?: string }) {
+// Every contact action on the site ("Book a demo") opens this small panel: the
+// address, webmail compose links, the default mail app and a copy button.
+export function ContactButton({ className, label = CONTACT_LABEL }: { className: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  // mailto silently does nothing when no mail app is set up, so after it is
+  // tried the panel stays open with a hint instead of closing.
+  const [mailTried, setMailTried] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
 
@@ -52,13 +55,16 @@ export function ContactButton({ className, label = "Contact us" }: { className: 
         className={className}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          setOpen((value) => !value);
+          setMailTried(false);
+        }}
       >
         {label} <Icon name="arrow" size={18} />
       </button>
       {open && (
-        <div className="contact-panel" id={panelId} role="dialog" aria-label="Contact E-Legal">
-          <span className="contact-label">Email us at</span>
+        <div className="contact-panel" id={panelId} aria-label="Book a demo by email">
+          <span className="contact-label">Email us to book a demo</span>
           <span className="contact-address">{CONTACT_EMAIL}</span>
           <div className="contact-options">
             {contactOptions.map((option) => (
@@ -66,15 +72,21 @@ export function ContactButton({ className, label = "Contact us" }: { className: 
                 key={option.label}
                 href={option.href}
                 {...(option.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                onClick={() => setOpen(false)}
+                onClick={() => (option.external ? setOpen(false) : setMailTried(true))}
               >
                 {option.label}
+                {option.external && <span className="sr-only"> (opens in a new tab)</span>}
               </a>
             ))}
             <button type="button" onClick={copy}>
               {copied ? "Copied!" : "Copy address"}
             </button>
           </div>
+          {mailTried && (
+            <p className="contact-hint" role="status">
+              Nothing opened? Copy the address above, or use Gmail or Outlook.
+            </p>
+          )}
         </div>
       )}
     </div>
