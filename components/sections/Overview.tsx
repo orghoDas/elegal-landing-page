@@ -1,3 +1,4 @@
+import { Icon } from "@/components/Icon";
 import { facts, problems } from "@/lib/content";
 
 export function FactBand() {
@@ -15,27 +16,35 @@ export function FactBand() {
   );
 }
 
+// Heading on the left, the three problems on the right; each names the part of
+// eLegal that answers it, so the section isn't a list of complaints left hanging.
 export function Problem() {
   return (
     <section id="problem">
-      <div className="wrap">
-        <div className="section-head center reveal">
-          <span className="eyebrow">The problem</span>
+      <div className="wrap problem-layout">
+        <div className="problem-head reveal">
           <h2>Legal work is complex enough. Managing it shouldn&apos;t be.</h2>
           <p className="lead">
-            From hearing schedules and client payments to case documents and legal research, important information is
-            often scattered across different tools and records.
+            Hearing dates, time records, matter files and legal research are often scattered across different tools and
+            records.
           </p>
         </div>
-        <div className="problem-grid">
-          {problems.map((problem, i) => (
-            <div className="problem reveal" key={problem.title}>
-              <div className="num">{String(i + 1).padStart(2, "0")}</div>
+        <ul className="problem-list">
+          {problems.map((problem) => (
+            <li className="problem reveal" key={problem.title}>
               <h3>{problem.title}</h3>
               <p>{problem.body}</p>
-            </div>
+              <a href={problem.href}>
+                {/* The last word and the arrow wrap together, so the arrow never sits alone. */}
+                {problem.answer.split(" ").slice(0, -1).join(" ")}{" "}
+                <span className="nowrap">
+                  {problem.answer.split(" ").at(-1)}
+                  <Icon name="arrow" />
+                </span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

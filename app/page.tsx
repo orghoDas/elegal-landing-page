@@ -13,9 +13,9 @@ export default function Home() {
       <Nav />
       <main id="top">
         <Hero />
+        <Features />
         <FactBand />
         <Problem />
-        <Features />
         <AiResearch />
         <Pricing />
         <WhyUs />

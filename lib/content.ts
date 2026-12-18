@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/Icon";
 
-export const CONTACT_EMAIL = "contact@voidstudio.tech";
-const CONTACT_SUBJECT = encodeURIComponent("E-Legal enquiry");
+export const CONTACT_EMAIL = "contact@voidstudiotech.co.uk";
+const CONTACT_SUBJECT = encodeURIComponent("eLegal UK demo request");
 
 // A mailto link alone does nothing when no default mail app is set, so the
 // contact menu also offers webmail compose links.
@@ -12,32 +12,44 @@ export const contactOptions = [
 ];
 
 export const navLinks = [
-  { href: "#product", label: "Product" },
-  { href: "#ai", label: "AI research" },
-  { href: "#pricing", label: "Business model" },
-  { href: "#why", label: "Why E-Legal" },
+  { href: "/#product", label: "Product" },
+  { href: "/#ai", label: "AI research" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#why", label: "Why eLegal" },
 ];
+
+// The one label for every contact action, and the early access form (eLegal UK is
+// in early access: a limited number of firms are being onboarded).
+export const CONTACT_LABEL = "Book a demo";
+export const EARLY_ACCESS_URL = "https://tally.so/r/jebgy6";
 
 // Product facts, not traction figures.
 export const facts = [
-  { value: "3 languages", label: "English, Bangla and romanised Bangla" },
-  { value: "2 jurisdictions", label: "Bangladesh law, plus UK legislation" },
+  { value: "4 nations", label: "Law for England, Wales, Scotland and Northern Ireland" },
+  { value: "Official sources", label: "AI answers drawn from official sources and cited, so every claim can be checked." },
   { value: "5-step check", label: "on every AI legal answer before it is shown" },
-  { value: "1 app", label: "for cases, clients, fees, tasks and research" },
+  { value: "1 workspace", label: "for matters, clients, billing, tasks and research" },
 ];
 
+// Each problem names the feature that answers it (shown in the Problem section).
 export const problems = [
   {
     title: "Missed dates are costly",
-    body: "Keeping track of hearings, deadlines, and case updates across multiple records can lead to missed information and unnecessary delays.",
+    body: "Hearings, limitation dates and matter updates spread across diaries and inboxes are easy to miss, and a missed limitation date can end a claim.",
+    answer: "Hearing calendar and limitation alerts",
+    href: "/#product",
   },
   {
-    title: "Fees go untracked",
-    body: "Managing client payments and instalments manually makes it harder to monitor outstanding balances and follow up on unpaid fees.",
+    title: "Unbilled time slips away",
+    body: "When time is recorded in different places, work in progress goes unbilled and client and office balances are hard to reconcile.",
+    answer: "Time recording, WIP and invoices in one place",
+    href: "/#product",
   },
   {
     title: "AI doesn't always get the law right",
-    body: "General-purpose AI can produce inaccurate legal information, overlook relevant legislation, or provide citations that don't support its answers.",
+    body: "General-purpose AI can produce inaccurate legal information, overlook relevant legislation, or cite sources that don't support its answers.",
+    answer: "Answers drafted from official legislation and cited",
+    href: "/#ai",
   },
 ];
 
@@ -46,8 +58,8 @@ export type Feature = { icon: IconName; title: string; body: string };
 export const features: Feature[] = [
   {
     icon: "briefcase",
-    title: "Case management",
-    body: "Keep track of every case, including court details, hearing dates, progress, and important documents.",
+    title: "Matter management",
+    body: "Keep every matter in one place: clients, court details, hearing dates, progress and documents.",
   },
   {
     icon: "calendar",
@@ -56,8 +68,8 @@ export const features: Feature[] = [
   },
   {
     icon: "spark",
-    title: "AI case briefs",
-    body: "Turn hearing histories into clear, organised case summaries in English or Bangla.",
+    title: "AI matter briefs",
+    body: "Ask for a summary of any matter: key dates, stage and next steps, drawn from its record.",
   },
   {
     icon: "chat",
@@ -66,13 +78,13 @@ export const features: Feature[] = [
   },
   {
     icon: "wallet",
-    title: "Client fees",
-    body: "Track client payments, instalments, and outstanding balances in one place.",
+    title: "Time & billing",
+    body: "Record time, see work in progress, and raise invoices, with client and office balances alongside.",
   },
   {
     icon: "list",
     title: "Tasks & reminders",
-    body: "To-dos linked to your cases, with reminders on your phone.",
+    body: "To-dos linked to your matters, with reminders before they fall due.",
   },
 ];
 
@@ -83,7 +95,7 @@ export const aiSteps = [
   },
   {
     title: "Find the actual law",
-    body: "Identifies laws in three languages, then downloads the statute itself from official sources. Search snippets are never used as evidence.",
+    body: "Identifies the relevant Acts and sections, then downloads the statute itself from legislation.gov.uk. Search snippets are never used as evidence.",
   },
   {
     title: "Draft from exact quotes",
@@ -100,64 +112,62 @@ export const aiSteps = [
 ];
 
 export const sources = [
-  { name: "Official statute databases", detail: "Government law portals, always searched first" },
-  { name: "Supreme Court publications", detail: "Official court sources" },
-  { name: "Government gazettes", detail: "Approved government notices and Acts" },
+  { name: "legislation.gov.uk", detail: "The official home of UK legislation, always searched first" },
+  { name: "Find Case Law", detail: "Court and tribunal judgments from The National Archives" },
+  { name: "The Gazette", detail: "The UK's official public record" },
   { name: "Labelled commentary", detail: "Secondary sources, used only after official ones and marked as such" },
 ];
 
-// `premium` is the plan we lead with; `featured` is the secondary highlight.
-export type Plan = {
-  name: string;
-  price: string;
-  period?: string;
-  features: string[];
-  highlight?: "featured" | "premium";
-  badge?: string;
-  icon?: IconName;
-};
-
-// Plan set 2 from e-lgal-hono migration 0036; prices are still placeholders there.
-export const plans: Plan[] = [
-  { name: "Free", price: "৳0", period: "· no expiry", features: ["10 cases", "50 files", "20 AI case briefs", "5 AI legal questions"] },
+// Pricing is quoted per firm; both routes lead to the contact menu.
+export const pricingRoutes: { title: string; body: string; icon: IconName }[] = [
   {
-    name: "Plus",
-    price: "To be announced",
-    features: ["100 cases", "1,000 files", "20 AI case briefs a day", "Unlimited AI legal questions"],
-    highlight: "featured",
+    icon: "dashboard",
+    title: "Book a demo",
+    body: "A walkthrough of matters, billing and Ask AI, set up around your practice areas.",
   },
   {
-    name: "Pro",
-    price: "To be announced",
-    features: ["250 cases", "Unlimited files", "50 AI case briefs a day", "Unlimited AI legal questions"],
-    highlight: "premium",
-    badge: "Recommended",
-    icon: "crown",
+    icon: "users",
+    title: "Enterprise pricing",
+    body: "A quote for your whole firm, from fee earners to the accounts team.",
   },
 ];
 
-export const revenuePoints = [
+// Only areas the web app (elegal-web) actually has.
+export const firmIncludes = [
+  "Matters, clients and the hearing calendar",
+  "Billing & time, invoices and accounts",
+  "AML / KYC checks",
+  "Ask AI, with legal research cited to the Act",
+  "A client portal",
+  "Roles, permissions and audit history",
+];
+
+// Each point describes behaviour implemented in the eLegal backend
+// (elegal-uk-fastapi, docs/SECURITY.md). Don't add hosting, AI-provider or
+// certification claims here until they are confirmed.
+export const securityPoints = [
   {
-    title: "Local and global payments",
-    tagline: "Easy payments, wherever you are.",
-    body: "Pay conveniently through bKash or Stripe, with automatic subscription activation for card payments.",
+    title: "Your firm's data stays separate",
+    body: "Every request is limited to your own firm's workspace, and cross-firm access is refused.",
   },
   {
-    title: "Fair upgrades",
-    tagline: "Upgrade without losing what you've paid for.",
-    body: "Switch to a higher plan anytime and receive credit for the unused days of your current subscription.",
+    title: "Access by role",
+    body: "Permissions are checked on every request and can be limited to the matters a person is assigned to.",
   },
   {
-    title: "Subscription limits",
-    tagline: "Clear plans. Reliable access.",
-    body: "Every subscription comes with defined usage limits, managed automatically for a consistent and reliable experience.",
+    title: "No stored passwords",
+    body: "Only an Argon2id hash is kept, and a password reset signs the account out everywhere.",
+  },
+  {
+    title: "AI inside your permissions",
+    body: "The assistant answers only from records the signed-in person can already see.",
   },
 ];
 
 export const reasons = [
   {
-    title: "Bangla-first",
-    body: "Reads and answers in Bangla, English and the Banglish lawyers actually type, including Bangla section numbers.",
+    title: "Built for UK law",
+    body: "Covers legislation across England, Wales, Scotland and Northern Ireland, in the court names and terms UK firms work with.",
   },
   {
     title: "Grounded in statute",
@@ -165,10 +175,10 @@ export const reasons = [
   },
   {
     title: "Workflow, not a chatbot",
-    body: "AI sits inside the daily tools lawyers rely on: cases, hearings, fees and tasks. That habit keeps them coming back.",
+    body: "AI sits inside the tools your team already uses every day: matters, hearings, billing and tasks."
   },
   {
-    title: "Monetisation ready",
-    body: "Plans, bKash and card payments, upgrade credit and usage metering are already built into the product.",
+    title: "Built for the whole firm",
+    body: "Roles and permissions, a client portal and audit history keep every fee earner in one shared, controlled workspace.",
   },
 ];

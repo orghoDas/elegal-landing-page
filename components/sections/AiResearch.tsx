@@ -6,11 +6,10 @@ export function AiResearch() {
     <section id="ai">
       <div className="wrap">
         <div className="section-head center reveal">
-          <span className="eyebrow">Our edge</span>
           <h2>Legal AI that shows its work.</h2>
           <p className="lead">
-            Most legal chatbots answer from memory. E-Legal reads the law first. Each answer is drafted from official
-            text, checked by a second AI, and shown only once every claim matches a cited section.
+            eLegal finds the statute, quotes it, and has a second AI audit every claim before an answer reaches you,
+            with a citation you can check. Here&apos;s how each answer is made.
           </p>
         </div>
 
@@ -25,7 +24,7 @@ export function AiResearch() {
           ))}
         </div>
         <p className="ai-note reveal">
-          When the evidence isn&apos;t there, E-Legal says so instead of guessing. Answers come only from a fixed list
+          When the evidence isn&apos;t there, eLegal says so instead of guessing. Answers come only from a fixed list
           of approved sources, and unsafe or off-topic requests are declined.
         </p>
       </div>
